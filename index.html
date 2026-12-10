@@ -1173,7 +1173,878 @@ body[data-route="brief"] .quickcta { display: none !important; }
    невидимая метка U+FE0E, которую скрипт site/fix-glyphs.py ставит после символа. */
 body { font-variant-emoji: text; }
 
-</style></head><body id="top"><a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="header"><div class="header-inner wrap"><a aria-label="Антон Рясов — главная" class="brand" href="#/home"><span class="brand-mark">ar<span>.</span></span><span class="brand-copy">ANTON RYASOV<br/><small>STRATEGY &amp; MARKETING</small></span></a><nav aria-label="Основная навигация" class="nav" id="nav"><a class="nav-link active" href="#/home">Главная</a><a class="nav-link" href="#/services">Услуги</a><a class="nav-link" href="#/cases">Кейсы</a><a class="nav-link" href="#/about">Обо мне</a><a class="nav-link" href="#/insights">Материалы</a><a class="nav-link nav-tools" href="#/insights?section=tools">Инструменты<span class="nav-tools-count">6</span></a><a class="nav-link" href="#/quiz">Квиз</a><a class="mobile-contact" href="#/contact">Обсудить проект ↗︎</a></nav><a class="header-cta" href="#/contact">Обсудить проект <span>↗︎</span></a><button aria-controls="nav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button"><span></span><span></span></button></div></header><main id="main-content"><div class="site-page" data-page="home" ><section class="hero wrap"><div class="hero-left"><div class="eyebrow"><span class="dot"></span> НЕЗАВИСИМЫЙ КОНСУЛЬТАНТ · МОСКВА</div><h1>Бренды,<br/>которые<br/><i>выбирают.</i></h1><div class="hero-bottom"><p>Стратегия, маркетинг и коммуникации для бизнеса, в котором важны впечатления.</p><a aria-label="Узнать об услугах" class="round-link" href="#/services">↗︎</a></div><div class="hero-index"><span>СТРАТЕГИЯ / БРЕНД / РОСТ</span><span>01 — 05</span></div></div><div class="hero-image"><img alt="Антон Рясов, портрет создан с помощью ИИ" src="img/hero-portrait.webp"/><div class="image-caption"><span>АНТОН РЯСОВ</span><span>STRATEGY &amp; MARKETING</span></div><div class="hero-image-label">НА СТЫКЕ СМЫСЛА<br/>И РЕЗУЛЬТАТА <span>↗︎</span></div></div></section>
+
+/* ============================================================
+   ТЕМА «АБСТРАКТ» — второй стиль сайта
+   Включается переключателем в шапке. Всё работает поверх прежней
+   вёрстки: меняются токены, типографика, графика и часть блоков.
+   Классическая тема не тронута: правила действуют только при
+   html[data-theme="abs"].
+   ============================================================ */
+
+/* ---------- 1. Палитра и переменные ---------- */
+html[data-theme="abs"] {
+  --paper: #f7f4ea;
+  --paper2: #ece6d5;
+  --ink: #0e0e10;
+  --muted: #55554f;
+  --rule: #0e0e10;
+  --accent: #2b31ff;
+  --dark: #0e0e10;
+
+  --abs-blue: #2b31ff;
+  --abs-lime: #d8ff3a;
+  --abs-coral: #ff4d2e;
+  --abs-violet: #b388ff;
+  --abs-cyan: #5ce1ff;
+
+  --abs-shadow: 10px 10px 0 var(--ink);
+  --abs-line: 2px solid var(--ink);
+  --abs-radius: 14px;
+
+  color-scheme: light;
+}
+
+/* ---------- 2. Фон: цветные пятна, сетка точек, зерно ---------- */
+html[data-theme="abs"] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 92% 4%, rgba(43, 49, 255, .18), rgba(43, 49, 255, 0) 34%),
+    radial-gradient(circle at 4% 26%, rgba(255, 77, 46, .14), rgba(255, 77, 46, 0) 30%),
+    radial-gradient(circle at 78% 62%, rgba(216, 255, 58, .30), rgba(216, 255, 58, 0) 32%),
+    radial-gradient(circle at 14% 88%, rgba(179, 136, 255, .17), rgba(179, 136, 255, 0) 30%),
+    radial-gradient(circle at 50% 108%, rgba(92, 225, 255, .18), rgba(92, 225, 255, 0) 34%),
+    radial-gradient(rgba(14, 14, 16, .11) 1px, rgba(14, 14, 16, 0) 1px);
+  background-size: auto, auto, auto, auto, auto, 22px 22px;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* зерно поверх всего — даёт «печатную» текстуру */
+html[data-theme="abs"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: .05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-theme="abs"] ::selection { background: var(--abs-lime); color: var(--ink); }
+
+/* плавный переход цвета при переключении тем */
+html[data-theme="abs"] body,
+html[data-theme="abs"] .header,
+html[data-theme="abs"] .section,
+html[data-theme="abs"] .footer {
+  transition: background-color .5s ease, color .5s ease;
+}
+
+/* ---------- 3. Типографика: крупно, плотно, громко ---------- */
+html[data-theme="abs"] h1,
+html[data-theme="abs"] h2,
+html[data-theme="abs"] h3 {
+  font-family: var(--sans);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: .92;
+  text-transform: uppercase;
+}
+
+html[data-theme="abs"] .hero h1 {
+  font-size: clamp(48px, 7.4vw, 116px);
+  line-height: .82;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+html[data-theme="abs"] .hero h1 i,
+html[data-theme="abs"] h1 i,
+html[data-theme="abs"] h2 i {
+  font-family: var(--serif);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -.02em;
+  color: var(--abs-coral);
+  text-shadow: 3px 3px 0 var(--abs-lime);
+}
+
+html[data-theme="abs"] .page-intro h1,
+html[data-theme="abs"] .case-page-head h1,
+html[data-theme="abs"] .case-title h1 {
+  font-size: clamp(34px, 5vw, 76px);
+  line-height: .86;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+html[data-theme="abs"] .section-heading h2,
+html[data-theme="abs"] .statement {
+  font-size: clamp(30px, 4.4vw, 64px);
+  line-height: .9;
+}
+
+html[data-theme="abs"] p,
+html[data-theme="abs"] li {
+  letter-spacing: .002em;
+}
+
+html[data-theme="abs"] .overline,
+html[data-theme="abs"] .case-meta,
+html[data-theme="abs"] .caption,
+html[data-theme="abs"] .form-note {
+  letter-spacing: .04em;
+}
+
+/* пунктирные подписи превращаем в чёрные «наклейки» */
+html[data-theme="abs"] .eyebrow,
+html[data-theme="abs"] .section-kicker,
+html[data-theme="abs"] .breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7px 12px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  width: max-content;
+  max-width: 100%;
+  height: max-content;
+  align-self: start;
+  justify-self: start;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: rotate(-1.2deg);
+}
+
+html[data-theme="abs"] .eyebrow .dot,
+html[data-theme="abs"] .eyebrow.inverse .dot { background: var(--abs-lime); }
+
+html[data-theme="abs"] .eyebrow.inverse {
+  background: var(--abs-lime);
+  color: var(--ink);
+}
+
+html[data-theme="abs"] .section-kicker > span {
+  white-space: nowrap;
+}
+
+html[data-theme="abs"] .section-kicker .line {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--abs-lime);
+  flex: none;
+}
+
+html[data-theme="abs"] .breadcrumbs a { color: var(--abs-lime); }
+
+/* ---------- 4. Шапка ---------- */
+html[data-theme="abs"] .header {
+  background: transparent;
+  border-bottom: var(--abs-line);
+}
+
+html[data-theme="abs"] .brand-mark {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 30px;
+}
+
+html[data-theme="abs"] .brand-mark span { color: var(--abs-coral); }
+
+html[data-theme="abs"] .nav-link {
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  color: var(--ink);
+}
+
+html[data-theme="abs"] .nav-link.active { color: var(--abs-blue); }
+
+html[data-theme="abs"] .nav-link.active::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--abs-coral);
+  vertical-align: middle;
+}
+
+html[data-theme="abs"] .nav-link.active::after { display: none; }
+
+html[data-theme="abs"] .nav-tools {
+  border: var(--abs-line);
+  border-radius: 100px;
+  padding: 7px 12px;
+  background: var(--abs-lime);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+html[data-theme="abs"] .nav-tools .nav-tools-count { border-color: rgba(14, 14, 16, .35); color: var(--ink); }
+
+html[data-theme="abs"] .nav-tools:hover {
+  background: var(--ink);
+  color: var(--abs-lime);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--abs-blue);
+}
+
+html[data-theme="abs"] .nav-tools:hover .nav-tools-count { color: var(--abs-lime); border-color: rgba(216, 255, 58, .5); }
+
+html[data-theme="abs"] .header-cta {
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 11px 16px;
+  border-radius: 100px;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--abs-blue);
+}
+
+html[data-theme="abs"] .header-cta:hover {
+  background: var(--abs-blue);
+  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--abs-coral);
+}
+
+html[data-theme="abs"] .menu-toggle span { background: var(--ink); }
+
+/* ---------- 5. Первый экран ---------- */
+html[data-theme="abs"] .hero { padding-top: 8px; }
+
+html[data-theme="abs"] .hero-image {
+  border: 3px solid var(--ink);
+  border-radius: 190px 20px 20px 20px;
+  overflow: hidden;
+  box-shadow: 16px 16px 0 var(--abs-violet);
+  transform: rotate(-.6deg);
+}
+
+html[data-theme="abs"] .hero-image img { filter: saturate(1.02) contrast(1.03); }
+
+html[data-theme="abs"] .image-caption {
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+html[data-theme="abs"] .hero-image-label {
+  background: var(--abs-coral);
+  color: #fff;
+  border: 0;
+  border-radius: 100px;
+  padding: 8px 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+html[data-theme="abs"] .hero-bottom p { font-size: 17px; }
+
+html[data-theme="abs"] .hero-index span:last-child { color: var(--abs-blue); font-weight: 700; }
+
+html[data-theme="abs"] .round-link {
+  background: var(--ink);
+  color: var(--abs-lime);
+  border: var(--abs-line);
+  box-shadow: 4px 4px 0 var(--abs-coral);
+}
+
+html[data-theme="abs"] .round-link:hover {
+  background: var(--abs-blue);
+  color: #fff;
+  transform: translate(-2px, -2px) rotate(6deg);
+  box-shadow: 7px 7px 0 var(--abs-lime);
+}
+
+/* бегущая строка — наклонная цветная лента */
+html[data-theme="abs"] .ticker {
+  background: var(--abs-lime);
+  border-top: var(--abs-line);
+  border-bottom: var(--abs-line);
+  overflow: hidden;
+  padding: 7px 0;
+}
+
+html[data-theme="abs"] .ticker-inner {
+  transform: rotate(-1.1deg) scale(1.02);
+  transform-origin: center;
+}
+
+html[data-theme="abs"] .ticker span {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+html[data-theme="abs"] .ticker b { color: var(--abs-blue); }
+
+/* ---------- 6. Кнопки и ссылки ---------- */
+html[data-theme="abs"] .button,
+html[data-theme="abs"] .quickcta {
+  border-radius: 100px;
+  border: var(--abs-line);
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+}
+
+html[data-theme="abs"] .button-dark,
+html[data-theme="abs"] .quickcta {
+  background: var(--ink);
+  color: var(--abs-lime);
+}
+
+html[data-theme="abs"] .button-light {
+  background: var(--abs-lime);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+html[data-theme="abs"] .button:hover,
+html[data-theme="abs"] .quickcta:hover {
+  background: var(--abs-blue);
+  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--abs-coral);
+}
+
+html[data-theme="abs"] .button-light:hover {
+  background: var(--abs-coral);
+  color: #fff;
+}
+
+html[data-theme="abs"] .text-link {
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+html[data-theme="abs"] .text-link:hover { color: var(--abs-blue); border-color: var(--abs-blue); }
+
+/* фильтры-чипы */
+html[data-theme="abs"] .filter {
+  border: var(--abs-line);
+  border-radius: 100px;
+  padding: 9px 16px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  background: transparent;
+  color: var(--ink);
+}
+
+html[data-theme="abs"] .filter.active {
+  background: var(--ink);
+  color: var(--abs-lime);
+  box-shadow: 4px 4px 0 var(--abs-blue);
+}
+
+html[data-theme="abs"] .filter sup { color: inherit; }
+
+/* ---------- 7. Блоки и карточки ---------- */
+html[data-theme="abs"] .intro-section,
+html[data-theme="abs"] .section { background: transparent; }
+
+html[data-theme="abs"] .case-card {
+  border: var(--abs-line);
+  border-radius: var(--abs-radius);
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: var(--abs-shadow);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+html[data-theme="abs"] .case-card:hover {
+  transform: translate(-4px, -4px) rotate(-.5deg);
+  box-shadow: 14px 14px 0 var(--abs-blue);
+}
+
+html[data-theme="abs"] .case-image { border-bottom: var(--abs-line); }
+
+html[data-theme="abs"] .case-image img {
+  filter: saturate(1.04) contrast(1.03);
+  transition: filter .35s ease, transform .5s ease;
+}
+
+@media (hover: hover) {
+  html[data-theme="abs"] .case-image img { filter: grayscale(1) contrast(1.05); }
+  html[data-theme="abs"] .case-card:hover .case-image img {
+    filter: grayscale(0) saturate(1.1);
+    transform: scale(1.03);
+  }
+}
+
+html[data-theme="abs"] .case-image-arrow {
+  background: var(--abs-lime);
+  color: var(--ink);
+  border: var(--abs-line);
+}
+
+html[data-theme="abs"] .case-meta {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+html[data-theme="abs"] .case-meta span:last-child {
+  background: var(--abs-blue);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 100px;
+  font-weight: 700;
+}
+
+html[data-theme="abs"] .case-card-head h3 {
+  font-size: clamp(19px, 1.8vw, 25px);
+  letter-spacing: -.02em;
+}
+
+html[data-theme="abs"] .case-metric strong {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--abs-blue);
+}
+
+html[data-theme="abs"] .case-metric span { font-size: 11px; letter-spacing: .04em; }
+
+/* услуги */
+html[data-theme="abs"] .service-row { border-top: var(--abs-line); }
+
+html[data-theme="abs"] .service-number {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 40px;
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--ink);
+  line-height: 1;
+}
+
+html[data-theme="abs"] .service-row h2 {
+  font-size: clamp(24px, 2.6vw, 38px);
+  letter-spacing: -.03em;
+}
+
+html[data-theme="abs"] .service-bottom strong {
+  font-weight: 800;
+  background: var(--abs-lime);
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* направления / сферы */
+html[data-theme="abs"] .sector-tile,
+html[data-theme="abs"] .sector-feature,
+html[data-theme="abs"] .resource-card,
+html[data-theme="abs"] .bonus-card,
+html[data-theme="abs"] .tg-card {
+  border: var(--abs-line);
+  border-radius: var(--abs-radius);
+  background: var(--paper);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+html[data-theme="abs"] .resource-card:hover,
+html[data-theme="abs"] .bonus-card:hover,
+html[data-theme="abs"] .sector-tile:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--abs-violet);
+}
+
+html[data-theme="abs"] .resource-card h3,
+html[data-theme="abs"] .bonus-card h3 { text-transform: none; letter-spacing: -.01em; }
+
+/* цитата — синий плакат */
+html[data-theme="abs"] .quote-block {
+  background: var(--abs-blue);
+  color: #fff;
+  border-block: var(--abs-line);
+}
+
+html[data-theme="abs"] .quote-block p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(24px, 3.4vw, 46px);
+  line-height: 1.08;
+}
+
+html[data-theme="abs"] .quote-block i,
+html[data-theme="abs"] .quote-block .quote-sign { color: var(--abs-lime); }
+
+html[data-theme="abs"] .quote-block .eyebrow { background: var(--abs-lime); color: var(--ink); }
+
+/* метрики кейсов */
+html[data-theme="abs"] .metrics,
+html[data-theme="abs"] .case-metrics { border-color: var(--ink); }
+
+html[data-theme="abs"] .metrics strong,
+html[data-theme="abs"] .case-metrics strong {
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--abs-blue);
+}
+
+/* ---------- 8. Страницы: интро, кейс, статья ---------- */
+html[data-theme="abs"] .page-intro { padding-top: 10px; }
+
+html[data-theme="abs"] .page-line {
+  border-top: var(--abs-line);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+}
+
+html[data-theme="abs"] .case-page-head .case-hero img,
+html[data-theme="abs"] .case-hero img {
+  border: var(--abs-line);
+  border-radius: var(--abs-radius);
+  box-shadow: 12px 12px 0 var(--abs-coral);
+}
+
+html[data-theme="abs"] .case-next {
+  border: var(--abs-line) !important;
+  border-radius: var(--abs-radius);
+  background: var(--abs-lime);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+html[data-theme="abs"] .case-next-label { color: var(--ink); font-weight: 700; }
+
+html[data-theme="abs"] .case-story h2,
+html[data-theme="abs"] .article-content h2 {
+  font-size: clamp(22px, 2.4vw, 34px);
+  margin-top: 34px;
+}
+
+html[data-theme="abs"] .case-story blockquote,
+html[data-theme="abs"] .article-content blockquote {
+  border-left: 4px solid var(--abs-coral);
+  background: rgba(216, 255, 58, .35);
+  padding: 16px 20px;
+  border-radius: 0 var(--abs-radius) var(--abs-radius) 0;
+}
+
+html[data-theme="abs"] .case-honest {
+  border: var(--abs-line);
+  border-radius: var(--abs-radius);
+  background: var(--abs-lime);
+}
+
+html[data-theme="abs"] .case-honest b { background: var(--ink); color: var(--abs-lime); padding: 3px 8px; border-radius: 100px; display: inline-block; }
+
+/* ---------- 9. Формы ---------- */
+html[data-theme="abs"] input,
+html[data-theme="abs"] textarea,
+html[data-theme="abs"] select {
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background: rgba(255, 255, 255, .55);
+  border-radius: 8px 8px 0 0;
+  padding-left: 10px;
+}
+
+html[data-theme="abs"] input:focus,
+html[data-theme="abs"] textarea:focus,
+html[data-theme="abs"] select:focus {
+  background: #fff;
+  box-shadow: 0 4px 0 var(--abs-blue);
+  outline: none;
+}
+
+html[data-theme="abs"] .contact-form-wrap,
+html[data-theme="abs"] .modal-card {
+  border: var(--abs-line);
+  border-radius: var(--abs-radius);
+  box-shadow: 12px 12px 0 var(--abs-violet);
+  background: var(--paper);
+}
+
+html[data-theme="abs"] .form-status.is-ok,
+html[data-theme="abs"] .form-status.show { border-radius: 10px; }
+
+html[data-theme="abs"] .form-consent a { color: var(--abs-blue); }
+
+/* ---------- 10. Подвал ---------- */
+html[data-theme="abs"] .footer {
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 4px solid var(--abs-lime);
+}
+
+html[data-theme="abs"] .footer h2 {
+  font-size: clamp(34px, 5vw, 76px);
+  line-height: .88;
+}
+
+html[data-theme="abs"] .footer h2 i { color: var(--abs-lime); text-shadow: none; }
+
+html[data-theme="abs"] .footer-logo {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(32px, 5vw, 60px);
+}
+
+html[data-theme="abs"] .footer-logo span { color: var(--abs-coral); }
+
+html[data-theme="abs"] .footer-nav a {
+  color: rgba(247, 244, 234, .78);
+  letter-spacing: .04em;
+}
+
+html[data-theme="abs"] .footer-nav a:hover { color: var(--abs-lime); }
+
+html[data-theme="abs"] .footer-contact a { color: var(--abs-lime); }
+
+html[data-theme="abs"] .footer-bottom {
+  border-top: 1px solid rgba(247, 244, 234, .25);
+  letter-spacing: .1em;
+}
+
+/* ---------- 11. Бриф: только цвета и формы, вёрстка прежняя ---------- */
+html[data-theme="abs"] .br-chip {
+  border: var(--abs-line);
+  border-radius: 100px;
+  font-weight: 600;
+}
+
+html[data-theme="abs"] .br-chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--abs-lime);
+  border-color: var(--ink);
+}
+
+html[data-theme="abs"] .br-btn,
+html[data-theme="abs"] .br-submit {
+  border-radius: 100px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+html[data-theme="abs"] .br-bar span { background: var(--abs-coral); }
+
+/* ---------- 12. Переключатель темы ---------- */
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  flex: 0 0 auto;
+}
+
+.theme-switch .ts-track {
+  position: relative;
+  display: block;
+  width: 66px;
+  height: 34px;
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  background: var(--paper2);
+  transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
+  overflow: hidden;
+}
+
+.theme-switch .ts-mark {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  z-index: 2;
+  transition: color .3s ease, opacity .3s ease;
+  pointer-events: none;
+}
+
+.theme-switch .ts-mark-a { left: 5px; }
+.theme-switch .ts-mark-b { right: 5px; }
+
+.theme-switch .ts-mark-a span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--paper);
+  transition: color .3s ease;
+}
+
+.theme-switch .ts-mark-b svg { width: 20px; height: 20px; display: block; opacity: .55; transition: opacity .3s ease, transform .3s ease; }
+
+.theme-switch .ts-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  z-index: 1;
+  transition: transform .38s cubic-bezier(.34, 1.56, .64, 1), background .35s ease, border-radius .35s ease;
+}
+
+/* классическая тема: ручка слева, иконка «A» активна */
+.theme-switch[aria-checked="false"] .ts-mark-a span { color: var(--paper); }
+.theme-switch[aria-checked="false"] .ts-mark-b svg { opacity: .38; }
+
+/* абстрактная тема: ручка справа */
+.theme-switch[aria-checked="true"] .ts-knob {
+  transform: translateX(32px);
+  background: conic-gradient(from 210deg, var(--abs-blue), var(--abs-violet), var(--abs-coral), var(--abs-lime), var(--abs-blue));
+  border-radius: 42%;
+}
+
+.theme-switch[aria-checked="true"] .ts-mark-a span { color: var(--ink); opacity: .45; }
+.theme-switch[aria-checked="true"] .ts-mark-b svg { opacity: 1; transform: scale(1.06); }
+
+html[data-theme="abs"] .theme-switch .ts-track {
+  border: var(--abs-line);
+  background: var(--abs-lime);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+html[data-theme="abs"] .theme-switch .ts-knob { box-shadow: 0 0 0 2px var(--paper); }
+
+.theme-switch:hover .ts-knob { transform: translateX(0) scale(1.08); }
+.theme-switch[aria-checked="true"]:hover .ts-knob { transform: translateX(32px) scale(1.08); }
+
+.theme-switch:focus-visible { outline: none; }
+.theme-switch:focus-visible .ts-track { outline: 2px solid var(--abs-blue); outline-offset: 3px; }
+
+/* подсказка */
+.theme-switch .ts-tip {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 100px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.theme-switch:hover .ts-tip,
+.theme-switch:focus-visible .ts-tip { opacity: 1; transform: translateY(0); }
+
+/* ---------- 13. Плавная смена темы (View Transitions) ---------- */
+::view-transition-old(root) { animation: none; opacity: 1; }
+::view-transition-new(root) { animation: none; opacity: 1; z-index: 2; }
+
+/* ---------- 14. Планшет и телефон ---------- */
+@media (max-width: 1100px) {
+  .theme-switch { margin-left: 12px; }
+  .theme-switch .ts-track { width: 60px; height: 32px; }
+  .theme-switch .ts-knob { width: 26px; height: 26px; }
+  .theme-switch[aria-checked="true"] .ts-knob { transform: translateX(28px); }
+  .theme-switch[aria-checked="true"]:hover .ts-knob { transform: translateX(28px) scale(1.08); }
+}
+
+/* до 850px шапка сворачивается в бургер — прижимаем переключатель к нему */
+@media (max-width: 850px) {
+  .theme-switch { margin-left: auto; margin-right: 12px; }
+}
+
+@media (max-width: 700px) {
+  html[data-theme="abs"] .hero-image {
+    border-radius: 110px 16px 16px 16px;
+    box-shadow: 9px 9px 0 var(--abs-violet);
+  }
+  html[data-theme="abs"] .ticker-inner { transform: rotate(-1.6deg) scale(1.05); }
+  html[data-theme="abs"] .eyebrow,
+  html[data-theme="abs"] .section-kicker { transform: none; }
+  html[data-theme="abs"] .eyebrow.inverse { transform: none; }
+  .theme-switch { margin-left: auto; margin-right: 10px; }
+  .theme-switch .ts-tip { display: none; }
+
+  /* выпадающее меню — чёрная панель вместо кремовой */
+  html[data-theme="abs"] .nav.open {
+    background: var(--ink);
+    border-top: var(--abs-line);
+    border-bottom: var(--abs-line);
+    box-shadow: none;
+    padding: 8px 20px 30px;
+  }
+  html[data-theme="abs"] .nav.open .nav-link,
+  html[data-theme="abs"] .nav.open .mobile-contact {
+    color: var(--paper);
+    border-bottom: 1px solid rgba(247, 244, 234, .16);
+  }
+  html[data-theme="abs"] .nav.open .nav-link.active { color: var(--abs-lime); }
+  html[data-theme="abs"] .nav.open .mobile-contact { color: var(--abs-lime); }
+  html[data-theme="abs"] .nav.open .nav-tools {
+    background: var(--abs-lime);
+    color: var(--ink);
+    border-radius: 100px;
+    padding: 9px 15px;
+    margin: 14px 0 4px;
+    border-bottom: 2px solid var(--ink);
+    align-self: flex-start;
+  }
+  html[data-theme="abs"] .nav.open .nav-tools .nav-tools-count {
+    background: var(--ink);
+    color: var(--abs-lime);
+  }
+  html[data-theme="abs"] .menu-toggle span { background: var(--ink); }
+}
+
+@media (max-width: 420px) {
+  html[data-theme="abs"] .nav-tools { margin-top: 14px; }
+}
+
+/* ---------- 15. Уважение к настройке «меньше движения» ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="abs"] .ticker-inner,
+  html[data-theme="abs"] .hero-image { transform: none; }
+  .theme-switch .ts-knob { transition: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
+}
+
+</style><script>/* тема: применяем до отрисовки — чтобы не мигало при загрузке */try{if(localStorage.getItem('ar_theme')==='abs')document.documentElement.setAttribute('data-theme','abs');}catch(e){}</script></head><body id="top"><a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="header"><div class="header-inner wrap"><a aria-label="Антон Рясов — главная" class="brand" href="#/home"><span class="brand-mark">ar<span>.</span></span><span class="brand-copy">ANTON RYASOV<br/><small>STRATEGY &amp; MARKETING</small></span></a><nav aria-label="Основная навигация" class="nav" id="nav"><a class="nav-link active" href="#/home">Главная</a><a class="nav-link" href="#/services">Услуги</a><a class="nav-link" href="#/cases">Кейсы</a><a class="nav-link" href="#/about">Обо мне</a><a class="nav-link" href="#/insights">Материалы</a><a class="nav-link nav-tools" href="#/insights?section=tools">Инструменты<span class="nav-tools-count">6</span></a><a class="nav-link" href="#/quiz">Квиз</a><a class="mobile-contact" href="#/contact">Обсудить проект ↗︎</a></nav><a class="header-cta" href="#/contact">Обсудить проект <span>↗︎</span></a><button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Тема оформления: классическая. Переключить на абстракт"><span class="ts-track" aria-hidden="true"><span class="ts-mark ts-mark-a"><span>A</span></span><span class="ts-mark ts-mark-b"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5" fill="#2b31ff"/><path d="M15.5 24.5 22 13l6.5 11.5z" fill="#ff4d2e"/><path d="M2.5 23.2c3.1-3.5 5.2 2.1 8.3-1.2s4.4 3 7.4-.4" stroke="#0e0e10" stroke-width="2.1" stroke-linecap="round"/></svg></span><span class="ts-knob"></span></span><span class="ts-tip" aria-hidden="true">Абстракт</span></button><button aria-controls="nav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button"><span></span><span></span></button></div></header><main id="main-content"><div class="site-page" data-page="home" ><section class="hero wrap"><div class="hero-left"><div class="eyebrow"><span class="dot"></span> НЕЗАВИСИМЫЙ КОНСУЛЬТАНТ · МОСКВА</div><h1>Бренды,<br/>которые<br/><i>выбирают.</i></h1><div class="hero-bottom"><p>Стратегия, маркетинг и коммуникации для бизнеса, в котором важны впечатления.</p><a aria-label="Узнать об услугах" class="round-link" href="#/services">↗︎</a></div><div class="hero-index"><span>СТРАТЕГИЯ / БРЕНД / РОСТ</span><span>01 — 05</span></div></div><div class="hero-image"><img alt="Антон Рясов, портрет создан с помощью ИИ" src="img/hero-portrait.webp"/><div class="image-caption"><span>АНТОН РЯСОВ</span><span>STRATEGY &amp; MARKETING</span></div><div class="hero-image-label">НА СТЫКЕ СМЫСЛА<br/>И РЕЗУЛЬТАТА <span>↗︎</span></div></div></section>
 <div class="ticker"><div class="wrap ticker-inner"><span>ГОСТЕПРИИМСТВО</span><b>✳︎</b><span>РЕСТОРАНЫ</span><b>✳︎</b><span>FASHION</span><b>✳︎</b><span>BEAUTY</span><b>✳︎</b><span>ТУРИЗМ</span></div></div>
 <section class="intro-section wrap section"><div class="section-kicker"><span>01 / ПОДХОД</span><span class="line"></span></div><div class="intro-content"><p class="overline">ЗА КАЖДЫМ СИЛЬНЫМ БРЕНДОМ — ЯСНАЯ ИДЕЯ.</p><h2 class="statement reveal">Хороший маркетинг<br/>начинается с <i>понимания.</i></h2><div class="intro-grid"><p>Я помогаю компаниям находить свою точку отличия и превращать её в работающую стратегию: от первого знакомства с брендом до измеримого бизнес-результата.</p><p>Соединяю стратегическое мышление, чувствительность к бренду и работу с данными. Особенно там, где продукт — это не только услуга или вещь, но и опыт человека.</p></div><a class="text-link" href="#/about">Больше о моём подходе <span>↗︎</span></a></div></section>
 <section class="work-section section"><div class="wrap"><div class="section-heading"><div><div class="section-kicker"><span>02 / ИЗБРАННЫЕ ПРОЕКТЫ</span><span class="line"></span></div><h2>Идеи в <i>действии.</i></h2></div><a class="text-link" href="#/cases">Все проекты <span>↗︎</span></a></div><div class="cases-grid"><a class="case-card reveal" data-category="hospitality" href="#/case-accor"><div class="case-image"><img fetchpriority="high" alt="Концептуальная иллюстрация: Accor Hotels" src="img/case-accor-card.jpg"/><span class="case-image-arrow">↗︎</span></div><div class="case-meta"><span>HOSPITALITY · КЛАСТЕР</span><span>01 / 03</span></div><div class="case-card-head"><h3>Accor Hotels</h3><span>↗︎</span></div><p>Три бренда, одна экономика: как кластер поднял долю прямых бронирований</p><div class="case-metric"><strong>+9 п.п.</strong><span>доля прямых бронирований</span></div></a><a class="case-card reveal" data-category="hospitality" href="#/case-ibis-music"><div class="case-image"><img fetchpriority="high" alt="Концептуальная иллюстрация: ibis Music" src="img/case-ibis-card.jpg"/><span class="case-image-arrow">↗︎</span></div><div class="case-meta"><span>HOSPITALITY · СОБЫТИЯ</span><span>02 / 03</span></div><div class="case-card-head"><h3>ibis Music</h3><span>↗︎</span></div><p>Музыкальная платформа вместо скидки: событие, которое приносит выручку</p><div class="case-metric"><strong>+25%</strong><span>выручка F&B в дни событий</span></div></a><a class="case-card reveal" data-category="hospitality" href="#/case-tsum-accor"><div class="case-image"><img fetchpriority="high" alt="Концептуальная иллюстрация: ЦУМ × Accor" src="img/case-tsum-card.jpg"/><span class="case-image-arrow">↗︎</span></div><div class="case-meta"><span>HOSPITALITY · ПАРТНЁРСТВО</span><span>03 / 03</span></div><div class="case-card-head"><h3>ЦУМ × Accor</h3><span>↗︎</span></div><p>Public-talks на террасе: коллаборация двух брендов и 600+ гостей</p><div class="case-metric"><strong>2,4 млн</strong><span>показов DOOH</span></div></a></div><p class="caption">ПРОЕКТЫ ИЗ ПРОФЕССИОНАЛЬНОГО ОПЫТА · ИЗОБРАЖЕНИЯ КОНЦЕПТУАЛЬНЫЕ</p></div></section>
@@ -2088,10 +2959,10 @@ body { font-variant-emoji: text; }
 <section class="contact-grid wrap">
 <div class="contact-methods"><span class="eyebrow">НАПРЯМУЮ</span>
 <h2>Буду рад<br/><i>знакомству.</i></h2>
-<div class="contact-method"><span>ЭЛЕКТРОННАЯ ПОЧТА</span><a href="mailto:anton.ryasov@outlook.com?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0">anton.ryasov@outlook.com ↗︎</a></div>
+<div class="contact-method"><span>ЭЛЕКТРОННАЯ ПОЧТА</span><a href="/cdn-cgi/l/email-protection#92f3fce6fdfcbce0ebf3e1fde4d2fde7e6fefdfdf9bcf1fdffade1e7f0f8f7f1e6afb7d6a2b7aba5b7d6a2b7d0a2b7d6a2b7d0d4b7d6a3b7aaa2b7d6a2b7d0d7b7d6a3b7aaa3b7a0a2b7d6a3b7aaa3b7a0a2b7d6a3b7aaa3b7d6a2b7d0a2b7d6a2b7d0abb7d6a3b7aaa0b7d6a2b7d0a2"><span class="__cf_email__" data-cfemail="46272832292868343f27352930062933322a29292d6825292b">[email&#160;protected]</span> ↗︎</a></div>
 <div class="contact-method"><span>TELEGRAM</span><a data-track="tg_dm_contact" href="https://t.me/ryasov" rel="noopener" target="_blank">@ryasov ↗︎</a></div>
 <div class="contact-method"><span>ТЕЛЕФОН</span><a href="tel:+79060505092">+7 906 050-50-92 ↗︎</a></div>
-<p class="disclaimer">Заявка отправляется напрямую на почту <strong>anton.ryasov@outlook.com</strong>. Отвечаю лично, обычно в течение рабочего дня. Если форма недоступна — напишите на почту или в Telegram, письмо дойдёт точно так же.</p>
+<p class="disclaimer">Заявка отправляется напрямую на почту <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d9b8b7adb6b7f7aba0b8aab6af99b6acadb5b6b6b2f7bab6b4">[email&#160;protected]</a></strong>. Отвечаю лично, обычно в течение рабочего дня. Если форма недоступна — напишите на почту или в Telegram, письмо дойдёт точно так же.</p>
 <p class="form-note" style="margin-top:0">Работаю с проектами в России и за рубежом. Формат первой встречи — 30–40 минут, без обязательств.</p>
 <div class="tg-card"><span class="eyebrow"><span class="dot"></span> АВТОРСКИЙ КАНАЛ</span>
 <h3>Ну такое от Антона</h3>
@@ -2689,7 +3560,7 @@ body { font-variant-emoji: text; }
 </div></section>
 <section class="wrap" style="padding-bottom:110px">
 <div class="section-heading" style="margin-bottom:30px"><div><div class="section-kicker"><span>СРОЧНЫЙ ВОПРОС</span><span class="line"></span></div><h2>Не <i>хотите ждать?</i></h2></div><p>Если задача не терпит до завтра — напишите или позвоните напрямую, отвечу быстрее.</p></div>
-<div class="expertise-list"><a href="https://t.me/ryasov" rel="noopener" target="_blank" data-track="tg_dm_thanks"><span>01</span><strong>Telegram</strong><em>@RYASOV</em><b>↗︎</b></a><a href="tel:+79060505092"><span>02</span><strong>+7 906 050-50-92</strong><em>ЗВОНОК</em><b>↗︎</b></a><a href="mailto:anton.ryasov@outlook.com"><span>03</span><strong>anton.ryasov@outlook.com</strong><em>ПОЧТА</em><b>↗︎</b></a></div>
+<div class="expertise-list"><a href="https://t.me/ryasov" rel="noopener" target="_blank" data-track="tg_dm_thanks"><span>01</span><strong>Telegram</strong><em>@RYASOV</em><b>↗︎</b></a><a href="tel:+79060505092"><span>02</span><strong>+7 906 050-50-92</strong><em>ЗВОНОК</em><b>↗︎</b></a><a href="/cdn-cgi/l/email-protection#2a4b445e45440458534b59455c6a455f5e4645454104494547"><span>03</span><strong><span class="__cf_email__" data-cfemail="05646b716a6b2b777c64766a73456a7071696a6a6e2b666a68">[email&#160;protected]</span></strong><em>ПОЧТА</em><b>↗︎</b></a></div>
 <p class="caption">ЕСЛИ ПИСЬМО С ПОДТВЕРЖДЕНИЕМ НЕ ПРИШЛО — НАПИШИТЕ НА ПОЧТУ, Я ПЕРЕШЛЮ БОНУСЫ ВРУЧНУЮ.</p>
 </section>
 </div>
@@ -2720,7 +3591,7 @@ body { font-variant-emoji: text; }
 
 <article id="pp-1"><span>01 /</span><div>
 <h2>Общие положения</h2>
-<p>Оператором персональных данных является Антон Рясов (далее — Оператор), контактный адрес электронной почты: <a href="mailto:anton.ryasov@outlook.com" style="border-bottom:1px solid #c9c2b5">anton.ryasov@outlook.com</a>.</p>
+<p>Оператором персональных данных является Антон Рясов (далее — Оператор), контактный адрес электронной почты: <a href="/cdn-cgi/l/email-protection#1e7f706a7170306c677f6d71685e716b6a72717175307d7173" style="border-bottom:1px solid #c9c2b5"><span class="__cf_email__" data-cfemail="9cfdf2e8f3f2b2eee5fdeff3eadcf3e9e8f0f3f3f7b2fff3f1">[email&#160;protected]</span></a>.</p>
 <p>Используя формы на сайте и отмечая соответствующее согласие, посетитель подтверждает, что ознакомился с настоящей политикой и согласен на обработку указанных им данных на описанных ниже условиях.</p>
 </div></article>
 
@@ -2750,7 +3621,7 @@ body { font-variant-emoji: text; }
 
 <article id="pp-5"><span>05 /</span><div>
 <h2>Права и контакты</h2>
-<p>Посетитель вправе запросить сведения об обработке своих данных, потребовать их уточнения, блокирования или удаления, а также отозвать согласие на обработку. Для этого достаточно написать на <a href="mailto:anton.ryasov@outlook.com" style="border-bottom:1px solid #c9c2b5">anton.ryasov@outlook.com</a> с адреса, указанного при отправке формы.</p>
+<p>Посетитель вправе запросить сведения об обработке своих данных, потребовать их уточнения, блокирования или удаления, а также отозвать согласие на обработку. Для этого достаточно написать на <a href="/cdn-cgi/l/email-protection#8feee1fbe0e1a1fdf6eefce0f9cfe0fafbe3e0e0e4a1ece0e2" style="border-bottom:1px solid #c9c2b5"><span class="__cf_email__" data-cfemail="9ffef1ebf0f1b1ede6feecf0e9dff0eaebf3f0f0f4b1fcf0f2">[email&#160;protected]</span></a> с адреса, указанного при отправке формы.</p>
 <p>Запрос рассматривается в течение 10 рабочих дней. Отзыв согласия не влияет на законность обработки, осуществлённой до его получения.</p>
 <p class="disclaimer">Документ носит информационный характер и описывает фактический порядок обработки данных на этом сайте. Перед публикацией в качестве юридически значимого документа рекомендуется сверить формулировки с юристом, ведущим вашу практику.</p>
 </div></article>
@@ -2793,7 +3664,7 @@ body { font-variant-emoji: text; }
 </div>
 </section>
 </div>
-</main><footer class="footer"><div class="wrap"><div class="footer-top"><div><span class="eyebrow inverse"><span class="dot"></span> ЕСТЬ ЗАДАЧА?</span><h2>Давайте создадим<br/><i>что-то значимое.</i></h2></div><div class="footer-connect"><p>Расскажите о вашем бизнесе, целях и вызовах. Вместе найдём точку роста.</p><a class="button button-light" href="#/contact">Обсудить проект <span>↗︎</span></a><p class="footer-connect-note">Или напишите напрямую: <a href="mailto:anton.ryasov@outlook.com">anton.ryasov@outlook.com</a></p></div></div><div class="footer-mid"><a class="footer-logo" href="#/home">anton ryasov<span>.</span></a><div class="footer-nav"><a href="#/services">Услуги</a><a href="#/cases">Кейсы</a><a href="#/about">Обо мне</a><a href="#/contact">Контакты</a><a href="#/sectors">Направления</a><a href="#/insights">Материалы и бонусы</a><a href="archetypes/index.html" target="_blank" rel="noopener" data-track="tool_footer_archetypes">Симулятор архетипов ↗︎</a><a href="unit-economics/index.html" target="_blank" rel="noopener" data-track="tool_footer_ue">Калькулятор юнит-экономики ↗︎</a><a href="funnel/index.html" target="_blank" rel="noopener" data-track="tool_footer_funnel">Диагностика воронки ↗︎</a><a href="forecast/index.html" target="_blank" rel="noopener" data-track="tool_footer_forecast">Прогноз спроса ↗︎</a><a href="abc-xyz/index.html" target="_blank" rel="noopener" data-track="tool_footer_abc">ABC/XYZ-анализ ↗︎</a><a href="pricing/index.html" target="_blank" rel="noopener" data-track="tool_footer_pricing">Симулятор цены ↗︎</a><a href="#/quiz">Подобрать формат</a><a href="#/telegram" data-track="tg_page_footer">Телеграм-лента</a><a data-track="tg_footer" href="https://t.me/nu_takoe_ot_antona" rel="noopener" target="_blank">Телеграм-канал ↗︎</a><a href="#/privacy">Политика данных</a></div><div class="footer-contact"><a href="mailto:anton.ryasov@outlook.com">anton.ryasov@outlook.com</a><a href="https://t.me/ryasov" rel="noopener" target="_blank">Telegram ↗︎</a><span>Москва · Работа с проектами в России и за рубежом</span></div></div><div class="footer-bottom"><span>© 2026 АНТОН РЯСОВ</span><span>СТРАТЕГИЯ · БРЕНД · РОСТ</span><a href="#top">НАВЕРХ ↑</a></div></div></footer>
+</main><footer class="footer"><div class="wrap"><div class="footer-top"><div><span class="eyebrow inverse"><span class="dot"></span> ЕСТЬ ЗАДАЧА?</span><h2>Давайте создадим<br/><i>что-то значимое.</i></h2></div><div class="footer-connect"><p>Расскажите о вашем бизнесе, целях и вызовах. Вместе найдём точку роста.</p><a class="button button-light" href="#/contact">Обсудить проект <span>↗︎</span></a><p class="footer-connect-note">Или напишите напрямую: <a href="/cdn-cgi/l/email-protection#36575842595818444f57455940765943425a59595d1855595b"><span class="__cf_email__" data-cfemail="05646b716a6b2b777c64766a73456a7071696a6a6e2b666a68">[email&#160;protected]</span></a></p></div></div><div class="footer-mid"><a class="footer-logo" href="#/home">anton ryasov<span>.</span></a><div class="footer-nav"><a href="#/services">Услуги</a><a href="#/cases">Кейсы</a><a href="#/about">Обо мне</a><a href="#/contact">Контакты</a><a href="#/sectors">Направления</a><a href="#/insights">Материалы и бонусы</a><a href="archetypes/index.html" target="_blank" rel="noopener" data-track="tool_footer_archetypes">Симулятор архетипов ↗︎</a><a href="unit-economics/index.html" target="_blank" rel="noopener" data-track="tool_footer_ue">Калькулятор юнит-экономики ↗︎</a><a href="funnel/index.html" target="_blank" rel="noopener" data-track="tool_footer_funnel">Диагностика воронки ↗︎</a><a href="forecast/index.html" target="_blank" rel="noopener" data-track="tool_footer_forecast">Прогноз спроса ↗︎</a><a href="abc-xyz/index.html" target="_blank" rel="noopener" data-track="tool_footer_abc">ABC/XYZ-анализ ↗︎</a><a href="pricing/index.html" target="_blank" rel="noopener" data-track="tool_footer_pricing">Симулятор цены ↗︎</a><a href="#/quiz">Подобрать формат</a><a href="#/telegram" data-track="tg_page_footer">Телеграм-лента</a><a data-track="tg_footer" href="https://t.me/nu_takoe_ot_antona" rel="noopener" target="_blank">Телеграм-канал ↗︎</a><a href="#/privacy">Политика данных</a></div><div class="footer-contact"><a href="/cdn-cgi/l/email-protection#ccada2b8a3a2e2beb5adbfa3ba8ca3b9b8a0a3a3a7e2afa3a1"><span class="__cf_email__" data-cfemail="0d6c63796263237f746c7e627b4d62787961626266236e6260">[email&#160;protected]</span></a><a href="https://t.me/ryasov" rel="noopener" target="_blank">Telegram ↗︎</a><span>Москва · Работа с проектами в России и за рубежом</span></div></div><div class="footer-bottom"><span>© 2026 АНТОН РЯСОВ</span><span>СТРАТЕГИЯ · БРЕНД · РОСТ</span><a href="#top">НАВЕРХ ↑</a></div></div></footer>
 <button aria-controls="quick-modal" aria-expanded="false" class="quickcta" id="quick-open" type="button">Оставить заявку <span>↗︎</span></button>
 <div aria-hidden="true" aria-labelledby="quick-title" aria-modal="true" class="modal" id="quick-modal" role="dialog">
 <div class="modal-card contact-form-wrap">
@@ -2818,12 +3689,12 @@ body { font-variant-emoji: text; }
 <input name="referrer" type="hidden" value=""/>
 <div class="form-hp" aria-hidden="true"><label for="qf-honey">Компания<input autocomplete="off" id="qf-honey" name="_honey" tabindex="-1" type="text"/></label></div>
 <button class="button button-dark form-button" type="submit">Отправить заявку <span>↗︎</span></button>
-<p class="form-note">Данные используются только для ответа на обращение. Нужны детали — <a href="mailto:anton.ryasov@outlook.com" style="border-bottom:1px solid #b0a89a">напишите на почту</a>.</p>
+<p class="form-note">Данные используются только для ответа на обращение. Нужны детали — <a href="/cdn-cgi/l/email-protection#abcac5dfc4c585d9d2cad8c4ddebc4dedfc7c4c4c085c8c4c6" style="border-bottom:1px solid #b0a89a">напишите на почту</a>.</p>
 <div aria-live="polite" class="form-status" id="quick-form-status" role="status"></div>
 </form>
 </div>
 </div>
-<iframe aria-hidden="true" id="leadframe" name="leadframe" style="position:absolute;left:-9999px;width:1px;height:1px;border:0" tabindex="-1" title="Отправка заявки"></iframe><script>
+<iframe aria-hidden="true" id="leadframe" name="leadframe" style="position:absolute;left:-9999px;width:1px;height:1px;border:0" tabindex="-1" title="Отправка заявки"></iframe><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 document.documentElement.classList.add('js');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -4367,6 +5238,83 @@ document.querySelectorAll('[data-download]').forEach(button=>button.addEventList
 })();
 </script>
 <script>
+/* ===== Переключатель темы: классика ↔ абстракт ===== */
+(function () {
+  'use strict';
+
+  var KEY = 'ar_theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-switch');
+  if (!btn) return;
+
+  var tip = btn.querySelector('.ts-tip');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function isAbs() {
+    return root.getAttribute('data-theme') === 'abs';
+  }
+
+  function paint() {
+    var abs = isAbs();
+    btn.setAttribute('aria-checked', abs ? 'true' : 'false');
+    btn.setAttribute('aria-label', abs
+      ? 'Тема оформления: абстракт. Переключить на классическую'
+      : 'Тема оформления: классическая. Переключить на абстракт');
+    if (tip) tip.textContent = abs ? 'Классика' : 'Абстракт';
+    if (meta) meta.setAttribute('content', abs ? '#f7f4ea' : '#f3efe6');
+  }
+
+  function apply(theme) {
+    if (theme === 'abs') root.setAttribute('data-theme', 'abs');
+    else root.removeAttribute('data-theme');
+    try { localStorage.setItem(KEY, theme === 'abs' ? 'abs' : 'classic'); } catch (e) {}
+    paint();
+  }
+
+  /* круговая «заливка» из точки переключателя */
+  function wipe(next) {
+    if (!document.startViewTransition || reduce) {
+      apply(next);
+      return;
+    }
+    var r = btn.getBoundingClientRect();
+    var x = r.left + r.width / 2;
+    var y = r.top + r.height / 2;
+
+    var transition = document.startViewTransition(function () { apply(next); });
+
+    transition.ready.then(function () {
+      var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      try {
+        root.animate([
+          { clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' },
+          { clipPath: 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)' }
+        ], {
+          duration: 560,
+          easing: 'cubic-bezier(.33, 0, .2, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        });
+      } catch (e) {}
+    }).catch(function () {});
+  }
+
+  function toggle() {
+    wipe(isAbs() ? 'classic' : 'abs');
+  }
+
+  btn.addEventListener('click', toggle);
+
+  /* если тема пришла из адреса (?theme=abs) — запомним её */
+  try {
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'abs' || q === 'classic') apply(q);
+  } catch (e) {}
+
+  paint();
+})();
+</script>
+<script>
 /* ===== СКРЫТЬ КЕЙСЫ (временно) =====
 
    Чтобы временно убрать кейс с сайта, впишите его id в список HIDDEN_CASES
@@ -4465,4 +5413,5 @@ const HIDDEN_CASES = ['aura', 'costa-brava'];   /* <<< СЮДА впишите i
   });
 })();
 </script>
-</body></html>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67d2d0baab44c82',t:'MTc5NjkxNTQyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67d2d0baab44c82',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
